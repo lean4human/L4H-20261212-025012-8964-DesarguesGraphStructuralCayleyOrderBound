@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-025012-8964-DesarguesGraphStructuralCayleyOrderBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "The Desargues graph $D$ has as vertices the two-element and three-element subsets of $[5]=\\{1,2,3,4,5\\}$. A two-element set and a three-element set are adjacent exactly when the former is contained in the latter.\n\nGive a structural argument excluding induced embeddings of $D$ into finite abelian Cayley graphs for all three host order and degree pairs\n$$\n(N,d)\\in\\{(30,5),(30,6),(31,6)\\}.\n$$\nProposition 4.11 constructs a host of order $32$ in the five-dimensional cube. Theorem 6.6 proves $\\eta(D)\\geq 30$ without computer assistance, so the three exclusions would complete a structural proof of $\\eta(D)=32$. Theorem 5.1 already establishes the exact value by checked SAT exclusions and the construction.\n\nRemark 6.7 identifies the three remaining cases. The pair $(30,6)$ is tight in the counting bound, so Lemma 6.1 requires a nontrivial character $\\chi$ with $\\sum_{s\\in S}\\chi(s)=-3$. The counting bound is strict at $(30,5)$ and $(31,6)$.",
+          "title": "The structural lower bound for the minimum abelian Cayley host order of the Desargues graph",
+          "value": "A structural exclusion at the two remaining orders would complete a computer-free proof of the sharp lower bound for the Desargues graph."
+        },
+        "zh": {
+          "statement": "德萨格图 $D$ 的顶点是 $[5]=\\{1,2,3,4,5\\}$ 的二元子集和三元子集。一个二元子集与一个三元子集相邻，当且仅当前者包含于后者。\n\n给出结构论证，排除 $D$ 在下列三组宿主阶数与度数下到有限阿贝尔 Cayley 图的诱导嵌入。\n$$\n(N,d)\\in\\{(30,5),(30,6),(31,6)\\}.\n$$\n命题 4.11 在五维超立方体中构造了阶数为 $32$ 的宿主。定理 6.6 无需计算机即证明了 $\\eta(D)\\geq 30$，所以排除这三组候选就能补全 $\\eta(D)=32$ 的结构证明。定理 5.1 已通过经核验的 SAT 排除和该构造给出精确值。\n\n备注 6.7 指出了这三组剩余候选。在 $(30,6)$ 处计数下界取等，故引理 6.1 要求存在非平凡特征标 $\\chi$ 使得 $\\sum_{s\\in S}\\chi(s)=-3$。在 $(30,5)$ 和 $(31,6)$ 处，计数不等式为严格不等式。",
+          "title": "德萨格图最小阿贝尔 Cayley 宿主阶数的结构性下界",
+          "value": "在余下两个阶数上给出结构性排除，将补全德萨格图最优宿主阶数下界的无计算机证明。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Rigobert Fokam Souop",
+          "Laurent Bitjoka"
+        ],
+        "locator": "Section Eight, Problem Two, the request for a structural argument for the Desargues graph. Remark Six dot Seven gives the outstanding cases.",
+        "path": "README.md",
+        "prior_credit": "The authors construct a host of order thirty-two in Proposition Four dot Eleven. Their spectral lower bound in Theorem Six dot Six reaches thirty. Theorem Five dot One and Table Two establish the exact value with checked SAT exclusions. Remark Six dot Seven identifies the cases for the structural argument.",
+        "revision": "3933dd903e8bc5d558238cfaba71ac74919bf9d7",
+        "sha256": "91e4bc620099e30ee1bfe92e1dc4f6e52e73f17637f81586ed312e556f524408"
+      },
+      "state": "preparing",
+      "target_digest": "e0328469098cfb1d16e7f6bf7a3ddbca7cc65da1ac5c7f2d5734bb090eb71449"
+    }
+  }
 }
