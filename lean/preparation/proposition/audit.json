@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Both allowed layers occur, and subsets of every other cardinality are excluded.",
+      "clause": "desargues-vertices",
+      "conclusion": "The subtype gives exactly the vertex set used for the Desargues graph.",
+      "definitions": "A subset corresponds to its binary incidence vector in the five-dimensional cube.",
+      "dependencies": "Proposition Four dot Eleven identifies the induced subgraph on both layers.",
+      "hypotheses": "A vertex is in one of the two specified layers, as determined by the cardinality of the subset.",
+      "nonvacuity": "Each layer has ten subsets, so the graph has twenty vertices.",
+      "quantifiers": "The subtype contains every two-element and three-element subset of the five labels.",
+      "scope_and_credit": "The graph representation is taken from the cited proposition by Fokam Souop and Bitjoka.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Reversing the arguments swaps the branches, and vertices in the same layer have no edge.",
+      "clause": "desargues-adjacency",
+      "conclusion": "The two branches express exactly the undirected adjacency of the cube subgraph.",
+      "definitions": "Adjacent cube vertices differ in one coordinate, precisely containment across the two layers.",
+      "dependencies": "The relation follows from the coordinate-flip definition of the cube in Proposition Four dot Eleven.",
+      "hypotheses": "Adjacency requires one vertex in each layer and containment of the smaller set in the larger.",
+      "nonvacuity": "The subset containing the first two labels is adjacent to the subset containing the first three.",
+      "quantifiers": "The symmetric relation applies to every ordered pair of vertices in the two layers.",
+      "scope_and_credit": "The relation identifies the graph in the authors’ original structural question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Nonzero involutions are allowed, and the connection set can generate a proper subgroup.",
+      "clause": "abelian-host",
+      "conclusion": "The exclusion applies to every such finite host of the specified candidate sizes.",
+      "definitions": "A host is determined by its full ambient group and its finite symmetric connection set.",
+      "dependencies": "Section Two dot One supplies the connection set convention and Lean imports Mathlib definitions.",
+      "hypotheses": "The implications require absence of zero and invariance of membership under negation.",
+      "nonvacuity": "Cyclic groups of both candidate orders admit symmetric nonzero connection sets of the required sizes.",
+      "quantifiers": "Every finite additive abelian group and every finite connection set are quantified universally.",
+      "scope_and_credit": "The authors’ order convention counts every element of the group and hence all host components.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The order-thirty degree-six case is tight, and the other two satisfy the counting bound strictly.",
+      "clause": "remaining-pairs",
+      "conclusion": "All three pairs are covered by one universal assertion of nonexistence of induced embeddings.",
+      "definitions": "The two coordinates measure the ambient group cardinality and the connection set cardinality.",
+      "dependencies": "Remark Six dot Seven applies the counting and parity restrictions after the lower bound of thirty.",
+      "hypotheses": "The disjunction imposes each full pair as a unit, keeping each degree with its host order.",
+      "nonvacuity": "Cyclic groups admit two opposite pairs and an involution for degree five, or three opposite pairs for degree six.",
+      "quantifiers": "The universal host exclusion is conditioned on one of the three displayed pairs.",
+      "scope_and_credit": "Problem Two asks for the overall structural bound, then specifies two narrower order-thirty follow-ups.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The test omits diagonal pairs, and opposite orderings are consistent by inverse closure.",
+      "clause": "induced-embedding-exclusion",
+      "conclusion": "Excluding the pairwise equivalence for every injection gives nonexistence of an induced embedding.",
+      "definitions": "The function embedding packages injectivity and the group difference determines Cayley adjacency.",
+      "dependencies": "Definition Two dot One supplies both directions of the induced condition and the order of subtraction.",
+      "hypotheses": "The induced equivalence is tested for distinct vertices under the specified host and size hypotheses.",
+      "nonvacuity": "All twenty vertices fit into either candidate order before the induced condition is imposed.",
+      "quantifiers": "For every injection, the target negates the universal equivalence over all distinct source pairs.",
+      "scope_and_credit": "Lean certifies the exclusion assertion. The authors require a structural argument in the prose.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8a713938cdec4805cda075e5f750c2d915b66af4d5e05ab2f4640d8a8d6907e2",
+  "repository": "lean4human/L4H-20261212-025012-8964-DesarguesGraphStructuralCayleyOrderBound",
+  "reviewer_operation": "site-review-xGmAK-ptDUbUhh2rl_5Zaxw4N73rZmGPPUTe1CY15BY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Definition Two dot One and Proposition Four dot Eleven fix the same embedding and graph as the manuscript. Problem Two requests a structural proof for the Desargues graph. Corollary Four dot Nine, Proposition Two dot Six, Theorem Six dot Six and Remark Six dot Seven reduce the sharp lower bound to the three pairs in Lean. The order-thirty degree-six character condition is background for one case. The frozen assertion excludes embeddings uniformly across all three. The paper certifies the numerical minimum by satisfiability computations. The structural proof method is specified in the manuscript.",
+  "source_digest": "91e4bc620099e30ee1bfe92e1dc4f6e52e73f17637f81586ed312e556f524408",
+  "target_id": "proposition"
+}

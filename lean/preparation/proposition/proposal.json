@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The Desargues graph $D$ has as vertices the two-element and three-element subsets of $[5]=\\{1,2,3,4,5\\}$.",
+      "id": "desargues-vertices",
+      "lean_fragment": "abbrev DesarguesVertex :=\n  {s : Finset (Fin 5) // s.card = 2 ∨ s.card = 3}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A two-element set and a three-element set are adjacent exactly when the former is contained in the latter.",
+      "id": "desargues-adjacency",
+      "lean_fragment": "def desarguesAdjacent (u v : DesarguesVertex) : Prop :=\n  (u.val.card = 2 ∧ v.val.card = 3 ∧ u.val ⊆ v.val) ∨\n  (v.val.card = 2 ∧ u.val.card = 3 ∧ v.val ⊆ u.val)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A host is $\\operatorname{Cay}(\\Gamma,S)$ for a finite abelian group $\\Gamma$ and a connection set $S\\subseteq\\Gamma$ with $S=-S$ and $0\\notin S$.",
+      "id": "abelian-host",
+      "lean_fragment": "∀ (A : Type) [AddCommGroup A] [Fintype A] (S : Finset A),\n    0 ∉ S →\n    (∀ s : A, s ∈ S ↔ -s ∈ S)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Give a structural argument excluding induced embeddings of $D$ into finite abelian Cayley graphs for all three host order and degree pairs\n$$\n(N,d)\\in\\{(30,5),(30,6),(31,6)\\}.\n$$",
+      "id": "remaining-pairs",
+      "lean_fragment": "((Fintype.card A, S.card) = (30, 5) ∨\n      (Fintype.card A, S.card) = (30, 6) ∨\n      (Fintype.card A, S.card) = (31, 6))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An induced embedding is an injection $\\lambda\\colon V(D)\\to\\Gamma$ such that for all distinct $u,v\\in V(D)$, $u$ and $v$ are adjacent in $D$ if and only if $\\lambda(u)-\\lambda(v)\\in S$.",
+      "id": "induced-embedding-exclusion",
+      "lean_fragment": "∀ f : DesarguesVertex ↪ A,\n      ¬ (∀ u v : DesarguesVertex, u ≠ v →\n        (desarguesAdjacent u v ↔ f u - f v ∈ S))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3933dd903e8bc5d558238cfaba71ac74919bf9d7",
+  "reading": {
+    "en": {
+      "contribution": "Exclude every induced embedding at order thirty with degree five or six and at order thirty-one with degree six. The exclusions complete the structural lower bound using the known bounds.",
+      "credit": "Rigobert Fokam Souop and Laurent Bitjoka posed the structural question in Problem Two. They gave the thirty-two-vertex cube host, the computer-free lower bound of thirty, and the checked satisfiability computations establishing the numerical minimum.",
+      "motivation": "The minimum abelian Cayley host order of the Desargues graph is thirty-two. The authors ask for a structural explanation of the sharp bound.",
+      "statement": "The Desargues graph $D$ has as vertices the two-element and three-element subsets of $[5]=\\{1,2,3,4,5\\}$. A two-element set and a three-element set are adjacent exactly when the former is contained in the latter.\n\nGive a structural argument excluding induced embeddings of $D$ into finite abelian Cayley graphs for all three host order and degree pairs\n$$\n(N,d)\\in\\{(30,5),(30,6),(31,6)\\}.\n$$\nProposition 4.11 constructs a host of order $32$ in the five-dimensional cube. Theorem 6.6 proves $\\eta(D)\\geq 30$ without computer assistance, so the three exclusions would complete a structural proof of $\\eta(D)=32$. Theorem 5.1 already establishes the exact value by checked SAT exclusions and the construction.\n\nRemark 6.7 identifies the three remaining cases. The pair $(30,6)$ is tight in the counting bound, so Lemma 6.1 requires a nontrivial character $\\chi$ with $\\sum_{s\\in S}\\chi(s)=-3$. The counting bound is strict at $(30,5)$ and $(31,6)$.",
+      "title": "The structural lower bound for the minimum abelian Cayley host order of the Desargues graph"
+    },
+    "zh": {
+      "contribution": "排除三十阶五度、三十阶六度及三十一阶六度的所有诱导嵌入。结合原文的上下界，三组排除将补全结构证明。",
+      "credit": "Rigobert Fokam Souop 与 Laurent Bitjoka 在第二题提出结构证明问题。他们给出三十二阶超立方体宿主和无需计算机的三十阶下界，并通过经核验的可满足性计算确定精确阶数。",
+      "motivation": "德萨格图最小阿贝尔 Cayley 宿主阶数已知为三十二。原作者要求给出这一最优下界的结构论证。",
+      "statement": "德萨格图 $D$ 的顶点是 $[5]=\\{1,2,3,4,5\\}$ 的二元子集和三元子集。一个二元子集与一个三元子集相邻，当且仅当前者包含于后者。\n\n给出结构论证，排除 $D$ 在下列三组宿主阶数与度数下到有限阿贝尔 Cayley 图的诱导嵌入。\n$$\n(N,d)\\in\\{(30,5),(30,6),(31,6)\\}.\n$$\n命题 4.11 在五维超立方体中构造了阶数为 $32$ 的宿主。定理 6.6 无需计算机即证明了 $\\eta(D)\\geq 30$，所以排除这三组候选就能补全 $\\eta(D)=32$ 的结构证明。定理 5.1 已通过经核验的 SAT 排除和该构造给出精确值。\n\n备注 6.7 指出了这三组剩余候选。在 $(30,6)$ 处计数下界取等，故引理 6.1 要求存在非平凡特征标 $\\chi$ 使得 $\\sum_{s\\in S}\\chi(s)=-3$。在 $(30,5)$ 和 $(31,6)$ 处，计数不等式为严格不等式。",
+      "title": "德萨格图最小阿贝尔 Cayley 宿主阶数的结构性下界"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-025012-8964-DesarguesGraphStructuralCayleyOrderBound",
+  "review_scope": {
+    "boundary_cases": "The order-thirty degree-six candidate is tight. The other two are strict. Involutions, disconnected hosts and both orders of distinct pairs are covered.",
+    "correspondence": {
+      "conclusion": "Every injection fails the adjacency equivalence on distinct pairs, so embeddings into all three classes of host are impossible.",
+      "correspondence": "The three pairs exhaust the candidates between the lower bound and the constructed host. Structural exclusions for these pairs therefore complete the sharp lower bound.",
+      "definitions": "The two middle layers of the five-dimensional cube determine the vertices and containment adjacency. Section Two dot One defines the finite abelian Cayley host and induced embedding.",
+      "hypotheses": "An arbitrary finite abelian group carries a symmetric connection set omitting zero. The pair of group order and connection set size is one of the three pairs named in the statement.",
+      "reviewer": "site-review-xGmAK-ptDUbUhh2rl_5Zaxw4N73rZmGPPUTe1CY15BY",
+      "scope": "The logical target is the joint exclusion. The proof method is specified in the prose. The two order-thirty questions have their own locators in the final sentence of Problem Two.",
+      "source_statement": "Section Eight Problem Two asks for a structural proof of the minimum order of thirty-two for the Desargues graph. Remark Six dot Seven identifies the three cases left by the established bounds."
+    },
+    "dependencies": "The Lean target imports Mathlib and defines the graph locally. The existing cube construction, computer-free bound, and the counting and parity restrictions justify the reduction.",
+    "domains": "The graph has twenty vertices. An arbitrary finite abelian group can be transported along a numbering to a small type while preserving its operations, connection set and injection.",
+    "nonvacuity": "Cyclic groups of both orders admit symmetric nonzero sets of the required sizes. Each group has enough elements for an injection before the induced condition is imposed.",
+    "preparer": "site-publication-3933dd903e8bc5d558238cfaba71ac74919bf9d7",
+    "reviewer": "site-review-xGmAK-ptDUbUhh2rl_5Zaxw4N73rZmGPPUTe1CY15BY",
+    "source_sha256": "91e4bc620099e30ee1bfe92e1dc4f6e52e73f17637f81586ed312e556f524408",
+    "target_digest": "e0328469098cfb1d16e7f6bf7a3ddbca7cc65da1ac5c7f2d5734bb090eb71449"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Rigobert Fokam Souop",
+      "Laurent Bitjoka"
+    ],
+    "locator": "Section Eight, Problem Two, the request for a structural argument for the Desargues graph. Remark Six dot Seven gives the outstanding cases.",
+    "path": "README.md",
+    "prior_credit": "The authors construct a host of order thirty-two in Proposition Four dot Eleven. Their spectral lower bound in Theorem Six dot Six reaches thirty. Theorem Five dot One and Table Two establish the exact value with checked SAT exclusions. Remark Six dot Seven identifies the cases for the structural argument.",
+    "revision": "3933dd903e8bc5d558238cfaba71ac74919bf9d7",
+    "sha256": "91e4bc620099e30ee1bfe92e1dc4f6e52e73f17637f81586ed312e556f524408"
+  },
+  "source_digest": "91e4bc620099e30ee1bfe92e1dc4f6e52e73f17637f81586ed312e556f524408",
+  "sources": {
+    "README.md": {
+      "sha256": "91e4bc620099e30ee1bfe92e1dc4f6e52e73f17637f81586ed312e556f524408"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nabbrev DesarguesVertex :=\n  {s : Finset (Fin 5) // s.card = 2 ∨ s.card = 3}\n\ndef desarguesAdjacent (u v : DesarguesVertex) : Prop :=\n  (u.val.card = 2 ∧ v.val.card = 3 ∧ u.val ⊆ v.val) ∨\n  (v.val.card = 2 ∧ u.val.card = 3 ∧ v.val ⊆ u.val)\n\ndef wishpool_target_prop : Prop :=\n  ∀ (A : Type) [AddCommGroup A] [Fintype A] (S : Finset A),\n    0 ∉ S →\n    (∀ s : A, s ∈ S ↔ -s ∈ S) →\n    ((Fintype.card A, S.card) = (30, 5) ∨\n      (Fintype.card A, S.card) = (30, 6) ∨\n      (Fintype.card A, S.card) = (31, 6)) →\n    ∀ f : DesarguesVertex ↪ A,\n      ¬ (∀ u v : DesarguesVertex, u ≠ v →\n        (desarguesAdjacent u v ↔ f u - f v ∈ S))\n",
+    "state": "preparing",
+    "target_digest": "e0328469098cfb1d16e7f6bf7a3ddbca7cc65da1ac5c7f2d5734bb090eb71449"
+  },
+  "target_id": "proposition"
+}
