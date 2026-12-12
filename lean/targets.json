@@ -24,6 +24,30 @@
           "value": "在余下两个阶数上给出结构性排除，将补全德萨格图最优宿主阶数下界的无计算机证明。"
         }
       },
+      "review": {
+        "boundary_cases": "The order-thirty degree-six candidate is tight. The other two are strict. Involutions, disconnected hosts and both orders of distinct pairs are covered.",
+        "correspondence": {
+          "conclusion": "Every injection fails the adjacency equivalence on distinct pairs, so embeddings into all three classes of host are impossible.",
+          "correspondence": "The three pairs exhaust the candidates between the lower bound and the constructed host. Structural exclusions for these pairs therefore complete the sharp lower bound.",
+          "definitions": "The two middle layers of the five-dimensional cube determine the vertices and containment adjacency. Section Two dot One defines the finite abelian Cayley host and induced embedding.",
+          "hypotheses": "An arbitrary finite abelian group carries a symmetric connection set omitting zero. The pair of group order and connection set size is one of the three pairs named in the statement.",
+          "reviewer": "site-review-xGmAK-ptDUbUhh2rl_5Zaxw4N73rZmGPPUTe1CY15BY",
+          "scope": "The logical target is the joint exclusion. The proof method is specified in the prose. The two order-thirty questions have their own locators in the final sentence of Problem Two.",
+          "source_statement": "Section Eight Problem Two asks for a structural proof of the minimum order of thirty-two for the Desargues graph. Remark Six dot Seven identifies the three cases left by the established bounds."
+        },
+        "dependencies": "The Lean target imports Mathlib and defines the graph locally. The existing cube construction, computer-free bound, and the counting and parity restrictions justify the reduction.",
+        "domains": "The graph has twenty vertices. An arbitrary finite abelian group can be transported along a numbering to a small type while preserving its operations, connection set and injection.",
+        "evidence": {
+          "audit_sha256": "44e133ca75fa8496cfb6e9771b202131256bf2d48a767f8e2ceca399e66bff47",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8a713938cdec4805cda075e5f750c2d915b66af4d5e05ab2f4640d8a8d6907e2"
+        },
+        "nonvacuity": "Cyclic groups of both orders admit symmetric nonzero sets of the required sizes. Each group has enough elements for an injection before the induced condition is imposed.",
+        "preparer": "site-publication-3933dd903e8bc5d558238cfaba71ac74919bf9d7",
+        "reviewer": "site-review-xGmAK-ptDUbUhh2rl_5Zaxw4N73rZmGPPUTe1CY15BY",
+        "source_sha256": "91e4bc620099e30ee1bfe92e1dc4f6e52e73f17637f81586ed312e556f524408",
+        "target_digest": "e0328469098cfb1d16e7f6bf7a3ddbca7cc65da1ac5c7f2d5734bb090eb71449"
+      },
       "source": {
         "authors": [
           "Rigobert Fokam Souop",
@@ -35,7 +59,7 @@
         "revision": "3933dd903e8bc5d558238cfaba71ac74919bf9d7",
         "sha256": "91e4bc620099e30ee1bfe92e1dc4f6e52e73f17637f81586ed312e556f524408"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e0328469098cfb1d16e7f6bf7a3ddbca7cc65da1ac5c7f2d5734bb090eb71449"
     }
   }
